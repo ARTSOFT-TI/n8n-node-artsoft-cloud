@@ -20,7 +20,7 @@ function buildCurrAccountPayload(context: IExecuteFunctions, i: number): IDataOb
 
 	body.docDate = toDateStr((additional.docDate as string) ?? '');
 
-	// Campos adicionais
+	// Additional fields
 	if (additional.fiscalNumber !== undefined) body.fiscalNumber = additional.fiscalNumber;
 	if (additional.balance !== undefined) body.balance = additional.balance;
 	if (additional.comment !== undefined) body.comment = additional.comment;
@@ -127,7 +127,7 @@ export async function cloudUpdateCurrAccount(
 
 	const body: IDataObject = {};
 
-	// Campos adicionais
+	// Additional fields
 	if (additional.comment !== undefined) body.comment = additional.comment;
 	if (additional.docReference !== undefined) body.docReference = additional.docReference;
 	if (additional.valCurrAcc !== undefined) body.valCurrAcc = additional.valCurrAcc;

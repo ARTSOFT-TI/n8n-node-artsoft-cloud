@@ -63,7 +63,7 @@ export async function cloudCreateDocumentHeader(
 		body.createThirdParty = true;
 	}
 	if (docDateRaw) {
-		// Converter para YYYY-MM-DD
+		// Convert to YYYY-MM-DD
 		const d = new Date(docDateRaw);
 		body.docDate = d.toISOString().split('T')[0];
 	} else {
@@ -83,12 +83,12 @@ export async function cloudUpdateDocument(
 
 	const body: IDataObject = {};
 
-	// — Campos principais —
+	// — Main fields —
 	if (additional.comment !== undefined) body.comment = additional.comment;
 	if (additional.idVatTypeExemption !== undefined) body.idVatTypeExemption = additional.idVatTypeExemption;
 	if (additional.discountPercent !== undefined) body.total = { discountPercent: additional.discountPercent };
 
-	// — financialInfo (obrigatórios + opcionais) —
+	// — financialInfo (required + optional) —
 	const docReference = additional.docReference as string | undefined;
 	const idPayCond = additional.idPayCond as number | undefined;
 	const financialExtra = this.getNodeParameter('documentFinancialInfo', i, {}) as IDataObject;
@@ -98,7 +98,7 @@ export async function cloudUpdateDocument(
 	if (financialExtra.idSalesPerson) financialInfo.idSalesPerson = financialExtra.idSalesPerson;
 	if (Object.keys(financialInfo).length > 0) body.financialInfo = financialInfo;
 
-	// — thirdParty (opcional) —
+	// — thirdParty (optional) —
 	const tpAddress = this.getNodeParameter('documentThirdPartyAddress', i, {}) as IDataObject;
 	const tpContact = this.getNodeParameter('documentThirdPartyContact', i, {}) as IDataObject;
 	const hasAddress = Object.keys(tpAddress).length > 0;
@@ -110,11 +110,11 @@ export async function cloudUpdateDocument(
 		body.thirdParty = thirdParty;
 	}
 
-	// — loadPlace (opcional) —
+	// — loadPlace (optional) —
 	const loadPlace = this.getNodeParameter('documentLoadPlace', i, {}) as IDataObject;
 	if (Object.keys(loadPlace).length > 0) body.loadPlace = loadPlace;
 
-	// — deliveryPlace (opcional) —
+	// — deliveryPlace (optional) —
 	const deliveryPlace = this.getNodeParameter('documentDeliveryPlace', i, {}) as IDataObject;
 	if (Object.keys(deliveryPlace).length > 0) body.deliveryPlace = deliveryPlace;
 

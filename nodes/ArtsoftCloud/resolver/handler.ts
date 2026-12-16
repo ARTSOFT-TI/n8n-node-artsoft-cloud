@@ -13,28 +13,28 @@ export type OperationHandler = (
 ) => Promise<Record<string, unknown> | IDataObject[]>;
 
 export const operations: Record<string, OperationHandler> = {
-	// Cloud — Clientes
+	// Cloud — Customers
 	cloudListCustomers,
 	cloudGetCustomer,
 	cloudCreateCustomer,
 	cloudUpdateCustomer,
 	cloudDeleteCustomer,
 
-	// Cloud — Fornecedores
+	// Cloud — Suppliers
 	cloudListSuppliers,
 	cloudGetSupplier,
 	cloudCreateSupplier,
 	cloudUpdateSupplier,
 	cloudDeleteSupplier,
 
-	// Cloud — Produtos
+	// Cloud — Products
 	cloudListProducts,
 	cloudGetProduct,
 	cloudCreateProduct,
 	cloudUpdateProduct,
 	cloudDeleteProduct,
 
-	// Cloud — Documentos
+	// Cloud — Documents
 	cloudListBillings,
 	cloudListBillingsBySaftType,
 	cloudListPurchases,
@@ -44,21 +44,21 @@ export const operations: Record<string, OperationHandler> = {
 	cloudUpdateDocument,
 	cloudDeleteDocument,
 
-	// Cloud — Linhas de Documento
+	// Cloud — Document Lines
 	cloudListDocumentLines,
 	cloudGetDocumentLine,
 	cloudCreateDocumentLine,
 	cloudUpdateDocumentLine,
 	cloudDeleteDocumentLine,
 
-	// Cloud — Vendedores
+	// Cloud — Salespersons
 	cloudListSalespersons,
 	cloudGetSalesperson,
 	cloudCreateSalesperson,
 	cloudUpdateSalesperson,
 	cloudDeleteSalesperson,
 
-	// Cloud — Conta Corrente
+	// Cloud — Current Account
 	cloudListCustomerAccounts,
 	cloudListSupplierAccounts,
 	cloudGetCurrAccount,

@@ -75,7 +75,7 @@ function applySalespersonChanges(
 		body.taxPayer = { ...(body.taxPayer as IDataObject), fiscalNumber };
 	}
 
-	// Morada — só sobrescreve os campos que o utilizador adicionou
+	// Address — only overwrite the fields the user added
 	const currentAddress = (body.mainAddress as IDataObject) ?? {};
 	if (additional.address !== undefined) {
 		currentAddress.address = additional.address;
@@ -90,7 +90,7 @@ function applySalespersonChanges(
 	if (additional.countryCode !== undefined) currentAddress.countryCode = additional.countryCode;
 	body.mainAddress = currentAddress;
 
-	// Campos adicionais
+	// Additional fields
 	if (additional.status !== undefined) body.status = additional.status;
 	if (additional.inactive !== undefined) body.inactive = additional.inactive;
 	if (additional.birthDate !== undefined) body.birthDate = additional.birthDate;
