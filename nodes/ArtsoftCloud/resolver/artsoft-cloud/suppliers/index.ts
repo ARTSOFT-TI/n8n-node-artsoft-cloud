@@ -85,7 +85,7 @@ function applySupplierChanges(
 
 	if (additional.isCompany !== undefined) body.isCompany = additional.isCompany;
 
-	// Morada — só sobrescreve os campos que o utilizador adicionou
+	// Address — only overwrite the fields the user added
 	const currentAddress = (body.mainAddress as IDataObject) ?? {};
 	if (additional.address !== undefined) {
 		currentAddress.address = additional.address;
@@ -100,7 +100,7 @@ function applySupplierChanges(
 	if (additional.countryCode !== undefined) currentAddress.countryCode = additional.countryCode;
 	body.mainAddress = currentAddress;
 
-	// Empresa
+	// Company
 	if (body.isCompany) {
 		const currentCompany = (body.companyDetails as IDataObject) ?? {};
 		if (additional.tradeName !== undefined) currentCompany.tradeName = additional.tradeName;
@@ -108,7 +108,7 @@ function applySupplierChanges(
 		body.companyDetails = currentCompany;
 	}
 
-	// Campos adicionais
+	// Additional fields
 	if (additional.status !== undefined) body.status = additional.status;
 	if (additional.inactive !== undefined) body.inactive = additional.inactive;
 	if (additional.birthDate !== undefined) body.birthDate = additional.birthDate;

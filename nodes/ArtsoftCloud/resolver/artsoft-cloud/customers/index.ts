@@ -94,7 +94,7 @@ function applyCustomerChanges(
 	const body = { ...current } as IDataObject;
 	const additional = context.getNodeParameter('customerAdditionalFields', i, {}) as IDataObject;
 
-	// Campos principais — só sobrescreve se o utilizador preencheu
+	// Main fields — only overwrite when the user filled them in
 	const name = context.getNodeParameter('customerName', i, '') as string;
 	if (name) body.name = name;
 
@@ -115,7 +115,7 @@ function applyCustomerChanges(
 	if (additional.isCompany !== undefined) body.isCompany = additional.isCompany;
 	if (additional.email !== undefined) body.email = additional.email;
 
-	// Morada — só sobrescreve os campos que o utilizador adicionou
+	// Address — only overwrite the fields the user added
 	const currentAddress = (body.mainAddress as IDataObject) ?? {};
 	if (additional.address !== undefined) currentAddress.address = additional.address;
 	if (additional.locality !== undefined) currentAddress.locality = additional.locality;
@@ -127,7 +127,7 @@ function applyCustomerChanges(
 	if (additional.countryCode !== undefined) currentAddress.countryCode = additional.countryCode;
 	body.mainAddress = currentAddress;
 
-	// Empresa
+	// Company
 	if (body.isCompany) {
 		const currentCompany = (body.companyDetails as IDataObject) ?? {};
 		if (additional.tradeName !== undefined) currentCompany.tradeName = additional.tradeName;
@@ -135,7 +135,7 @@ function applyCustomerChanges(
 		body.companyDetails = currentCompany;
 	}
 
-	// Campos adicionais
+	// Additional fields
 	if (additional.status !== undefined) body.status = additional.status;
 	if (additional.inactive !== undefined) body.inactive = additional.inactive;
 	if (additional.birthDate !== undefined) body.birthDate = additional.birthDate;

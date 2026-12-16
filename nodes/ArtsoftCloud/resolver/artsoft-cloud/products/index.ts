@@ -15,7 +15,7 @@ function buildProductPayload(context: IExecuteFunctions, i: number): IDataObject
 	const additional = context.getNodeParameter('productAdditionalFields', i, {}) as IDataObject;
 	const now = new Date().toISOString();
 
-	// Preços
+	// Prices
 	let prices: IDataObject[] = [];
 	try {
 		const pricesRaw = context.getNodeParameter('productPrices', i, {}) as IDataObject;
@@ -29,7 +29,7 @@ function buildProductPayload(context: IExecuteFunctions, i: number): IDataObject
 		}));
 	} catch { /* field not set */ }
 
-	// Códigos opcionais
+	// Optional codes
 	let optionalCodes: IDataObject[] = [];
 	try {
 		const codesRaw = context.getNodeParameter('productOptionalCodes', i, {}) as IDataObject;
@@ -81,14 +81,14 @@ function applyProductChanges(
 	const body = { ...current } as IDataObject;
 	const additional = context.getNodeParameter('productAdditionalFields', i, {}) as IDataObject;
 
-	// Campos texto — só sobrescreve se preenchido
+	// Text fields — only overwrite when filled in
 	const sku = context.getNodeParameter('productSku', i, '') as string;
 	if (sku) body.sku = sku;
 
 	const mainName = context.getNodeParameter('productMainName', i, '') as string;
 	if (mainName) body.mainName = mainName;
 
-	// Classificação e unidades — só sobrescreve o que o utilizador adicionou
+	// Classification and units — only overwrite what the user added
 	if (additional.saftClass !== undefined) body.saftClass = additional.saftClass;
 	if (additional.vatType !== undefined) body.vatType = additional.vatType;
 	if (additional.inventaryClass !== undefined) body.inventaryClass = additional.inventaryClass;
@@ -98,7 +98,7 @@ function applyProductChanges(
 		body.warehouse = { ...(body.warehouse as IDataObject), id: additional.warehouseId };
 	}
 
-	// Preços — mergea com os existentes (mantém id)
+	// Prices — merge with the existing ones (keeps the id)
 	try {
 		const pricesRaw = context.getNodeParameter('productPrices', i, {}) as IDataObject;
 		const priceValues = (pricesRaw.priceValues as IDataObject[]) ?? [];
@@ -121,7 +121,7 @@ function applyProductChanges(
 		}
 	} catch { /* field not set */ }
 
-	// Códigos opcionais — mergea com os existentes (mantém id)
+	// Optional codes — merge with the existing ones (keeps the id)
 	try {
 		const codesRaw = context.getNodeParameter('productOptionalCodes', i, {}) as IDataObject;
 		const codeValues = (codesRaw.codeValues as IDataObject[]) ?? [];
@@ -142,7 +142,7 @@ function applyProductChanges(
 		}
 	} catch { /* field not set */ }
 
-	// Flags — só sobrescreve os que o utilizador adicionou
+	// Flags — only overwrite the ones the user added
 	const currentFlags = (body.flags as IDataObject) ?? {};
 	if (additional.ignoreHeaderDiscount !== undefined) currentFlags.ignoreHeaderDiscount = additional.ignoreHeaderDiscount;
 	if (additional.ignoreLineDiscount !== undefined) currentFlags.ignoreLineDiscount = additional.ignoreLineDiscount;
