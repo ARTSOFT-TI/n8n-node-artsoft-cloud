@@ -76,6 +76,8 @@ Workflows built with 2.x need to be reviewed, because parameters that moved are 
 
 Detailed field reference per module (currently in Portuguese): [`docs/modules/`](docs/modules/).
 
+End-user manual (Portuguese, non-technical): [`docs/manual-utilizador/`](docs/manual-utilizador/README.md).
+
 ## Example workflow
 
 Create a customer and then a document header for it:
